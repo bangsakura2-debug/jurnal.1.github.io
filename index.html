@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jurnal Keuangan Internal - PT AWALL CORP IN SUN</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f6f9;
+            color: #000000;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        
+        .jurnal-container {
+            width: max-content;
+            min-width: 1050px;
+            margin: 30px auto 50px auto;
+            background: #fff;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            border-top: 4px solid #1d4ed8;
+        }
+        
+        .jurnal-header-block {
+            margin-bottom: 5px;
+        }
+        .company-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #1e3a8a;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .jurnal-subtitle {
+            font-size: 14px;
+            font-weight: 600;
+            color: #555555;
+            display: block;
+        }
+
+        .title-date-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .input-jurnal-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #000000;
+            border: 1px dashed #1d4ed8;
+            background-color: #f0f4ff;
+            padding: 4px 8px;
+            font-family: inherit;
+            border-radius: 4px;
+            outline: none;
+            width: 300px;
+        }
+        .input-jurnal-title:focus {
+            border-style: solid;
+            background-color: #ffffff;
+        }
+        
+        .date-location-box {
+            background-color: #ffffff;
+            border: 1px solid #000000;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+        }
+        .input-inline-date {
+            border: 1px solid #000000;
+            background-color: #ffffff;
+            padding: 4px 8px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            color: #000000;
+            border-radius: 3px;
+            outline: none;
+            width: 280px;
+            text-align: right;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px dashed #000000;
+            position: sticky;
+            left: 0;
+        }
+        
+        table {
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 13px;
+            table-layout: auto;
+            width: 100%;
+        }
+        
+        th {
+            background-color: #000000;
+            color: white;
+            text-transform: uppercase;
+            font-weight: 600;
+            padding: 12px 15px;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .jurnal-table td {
+            padding: 10px;
+            border: 1px solid #000000;
+            white-space: nowrap;
+            color: #000000;
+        }
+
+        .editable-cell {
+            min-width: 100px;
+            padding: 5px;
+            border: 1px solid #000000;
+            border-radius: 3px;
+            background-color: #fff;
+            outline: none;
+            display: inline-block;
+            color: #000000;
+        }
+        .editable-cell:focus {
+            border-color: #1d4ed8;
+            background-color: #f0f4ff;
+        }
+        
+        .editable-number {
+            min-width: 80px;
+            padding: 5px;
+            border: 1px solid #000000;
+            border-radius: 3px;
+            background-color: #fff;
+            outline: none;
+            display: inline-block;
+            text-align: right;
+            color: #000000;
+        }
+        .editable-number:focus {
+            border-color: #1d4ed8;
+            background-color: #f0f4ff;
+        }
+
+        select {
+            padding: 5px;
+            border: 1px solid #000000;
+            border-radius: 3px;
+            font-family: inherit;
+            background-color: #fff;
+            color: #000000;
+        }
+
+        .summary-row {
+            background-color: #ffffff;
+            font-weight: 600;
+            color: #000000;
+        }
+        .summary-row span {
+            font-weight: 600;
+            padding: 5px;
+            display: inline-block;
+            width: 100%;
+            text-align: right;
+            color: #000000;
+        }
+        .tax-percent-input {
+            width: 50px;
+            padding: 2px 5px;
+            border: 1px solid #000000;
+            border-radius: 3px;
+            font-weight: 600;
+            text-align: center;
+            color: #000000;
+        }
+        
+        .total-row {
+            background-color: #1e3a8a;
+            color: #ffffff !important;
+            font-weight: 700;
+        }
+        .total-row td {
+            color: #ffffff !important;
+        }
+        .total-row span {
+            font-weight: 700;
+            padding: 5px;
+            display: inline-block;
+            width: 100%;
+            text-align: right;
+            color: #ffffff !important;
+        }
+
+        /* Desain Catatan Fleksibel: Tinggi Awal 1 Baris & Melebar Otomatis */
+        .bottom-sections-container {
+            margin-top: 25px;
+            width: 100%;
+        }
+        .notes-section {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+        .notes-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 5px;
+        }
+        .notes-div {
+            width: 100%;
+            min-height: 35px;
+            padding: 8px 10px;
+            border: 1px solid #000000;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            line-height: 1.5;
+            outline: none;
+            background-color: #ffffff;
+            box-sizing: border-box;
+            
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+        .notes-div:focus {
+            border-color: #1d4ed8;
+            background-color: #f0f4ff;
+        }
+
+        .btn-input { background-color: #1d4ed8; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: 600; }
+        .btn-input:hover { background-color: #1e3a8a; }
+        .btn-download { background-color: #10b981; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: 600; }
+        .btn-download:hover { background-color: #047857; }
+        .btn-reset { background-color: #ef4444; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: 600; }
+        .btn-reset:hover { background-color: #dc2626; }
+
+        input[type="date"] {
+            padding: 4px;
+            border: 1px solid #000000;
+            border-radius: 3px;
+            font-family: inherit;
+            color: #000000;
+        }
+
+        @media print {
+            @page {
+                size: landscape;
+                margin: 10mm;
+            }
+            body {
+                background-color: #fff;
+                padding: 0;
+                margin: 0;
+                color: #000000;
+            }
+            .jurnal-container {
+                box-shadow: none;
+                padding: 0;
+                margin: 0;
+                width: 100% !important;
+                min-width: 100% !important;
+                border-top: 4px solid #1d4ed8 !important;
+            }
+            .action-buttons, p {
+                display: none !important;
+            }
+            .input-jurnal-title {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                color: #000000 !important;
+            }
+            .date-location-box {
+                border: none !important;
+                padding: 0 !important;
+                background-color: transparent !important;
+            }
+            .input-inline-date {
+                border: none !important;
+                padding: 0 !important;
+                background-color: transparent !important;
+                color: #000000 !important;
+            }
+            .editable-cell, .editable-number, select, input[type="date"] {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                appearance: none;
+                -webkit-appearance: none;
+                color: #000000 !important;
+            }
+            
+            .notes-div {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                color: #000000 !important;
+                height: auto !important;
+                overflow: visible !important;
+                white-space: pre-wrap !important;
+                word-wrap: break-word !important;
+            }
+            
+            .tax-percent-input {
+                border: none !important;
+                background: transparent !important;
+                color: #000000 !important;
+            }
+            .jurnal-table td {
+                border: 1px solid #000000 !important;
+            }
+            .total-row td, .total-row span {
+                color: #ffffff !important;
+            }
+            table {
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="jurnal-container">
+        <form id="jurnalForm">
+            <div class="jurnal-header-block">
+                <span class="company-title">🏢 PT AWALL CORP IN SUN</span>
+                <span class="jurnal-subtitle">Jurnal Pembukuan Internal Komisi & Intermediasi Komoditas (KBLI 46100)</span>
+            </div>
+            
+            <p style="font-size: 12px; color: #000000; margin-top: 4px; margin-bottom: 0;">
+                Sistem pencatatan pendapatan komisi keagenan, broker barang, makelar, dan aktivitas intermediasi kontrak transaksi pihak ketiga.
+            </p>
+            
+            <div class="title-date-row">
+                <div>
+                    <input type="text" class="input-jurnal-title" id="judul-jurnal" value="Jurnal Umum">
+                </div>
+                <div class="date-location-box">
+                    <input type="text" id="auto-date-input" class="input-inline-date" placeholder="Tempat, Hari, DD Bulan YYYY">
+                </div>
+            </div>
+            
+            <table class="jurnal-table">
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>No. Referensi</th>
+                        <th>No. Bukti</th>
+                        <th>Akun</th>
+                        <th>Keterangan</th>
+                        <th>Debet (Rp)</th>
+                        <th>Kredit (Rp)</th>
+                    </tr>
+                </thead>
+                <tbody id="jurnal-body">
+                    <tr>
+                        <td><input type="date" class="date-input-field"></td>
+                        <td><div contenteditable="true" class="editable-cell" data-placeholder="REF-46100-001"></div></td>
+                        <td><div contenteditable="true" class="editable-cell" data-placeholder="BKM-001"></div></td>
+                        <td>
+                            <select>
+                                <option selected>Kas / Bank</option>
+                                <option>Utang Pihak Ketiga</option>
+                                <option>Piutang Komisi</option>
+                                <option>Pendapatan Komisi</option>
+                                <option>Perlengkapan / Barang</option>
+                                <option>Beban Operasional</option>
+                            </select>
+                        </td>
+                        <td><div contenteditable="true" class="editable-cell" data-placeholder="Catatan transaksi..."></div></td>
+                        <td><div contenteditable="true" class="editable-number input-debet" oninput="hitungOtomatis()"></div></td>
+                        <td><div contenteditable="true" class="editable-number input-kredit" oninput="hitungOtomatis()"></div></td>
+                    </tr>
+                    <tr>
+                        <td><input type="date" class="date-input-field"></td>
+                        <td><div contenteditable="true" class="editable-cell" data-placeholder="REF-46100-002"></div></td>
+                        <td><div contenteditable="true" class="editable-cell" data-placeholder="BKM-002"></div></td>
+                        <td>
+                            <select>
+                                <option>Kas / Bank</option>
+                                <option>Utang Pihak Ketiga</option>
+                                <option selected>Piutang Komisi</option>
+                                <option>Pendapatan Komisi</option>
+                                <option>Perlengkapan / Barang</option>
+                                <option>Beban Operasional</option>
+                            </select>
+                        </td>
+                        <td><div contenteditable="true" class="editable-cell" data-placeholder="Catatan transaksi..."></div></td>
+                        <td><div contenteditable="true" class="editable-number input-debet" oninput="hitungOtomatis()"></div></td>
+                        <td><div contenteditable="true" class="editable-number input-kredit" oninput="hitungOtomatis()"></div></td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr class="summary-row">
+                        <td colspan="5" style="text-align: right; padding-right: 15px;">SUB TOTAL :</td>
+                        <td><span id="subtotal-debet">0</span></td>
+                        <td><span id="subtotal-kredit">0</span></td>
+                    </tr>
+                    <tr class="summary-row">
+                        <td colspan="5" style="text-align: right; padding-right: 15px;">
+                            PAJAK (<input type="number" id="tarif-pajak" class="tax-percent-input" value="" placeholder="0" min="0" max="100" oninput="hitungOtomatis()">%) :
+                        </td>
+                        <td><span id="pajak-debet">0</span></td>
+                        <td><span id="pajak-kredit">0</span></td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="5" style="text-align: right; padding-right: 15px;">TOTAL JUMLAH :</td>
+                        <td><span id="total-debet">0</span></td>
+                        <td><span id="total-kredit">0</span></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="bottom-sections-container">
+                <div class="notes-section">
+                    <label class="notes-label" for="jurnal-notes">📝 Catatan :</label>
+                    <div id="jurnal-notes" contenteditable="true" class="notes-div"></div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button type="button" class="btn-input" onclick="tambahBarisJurnal()">+ Tambah Baris</button>
+                <button type="button" class="btn-download" onclick="window.print()">🖨️ Cetak / PDF</button>
+                <button type="button" class="btn-reset" onclick="resetJurnal()">🔄 Reset Data</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function getFormattedCurrentDate() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            let mm = today.getMonth() + 1;
+            let dd = today.getDate();
+            if (dd < 10) dd = '0' + dd;
+            if (mm < 10) mm = '0' + mm;
+            return yyyy + '-' + mm + '-' + dd;
+        }
+
+        function setCurrentDateInputs() {
+            const currentFormattedDate = getFormattedCurrentDate();
+            const dateInputs = document.querySelectorAll('.date-input-field');
+            dateInputs.forEach(input => {
+                input.value = currentFormattedDate;
+            });
+        }
+
+        function hitungOtomatis() {
+            let listDebet = document.querySelectorAll('.input-debet');
+            let listKredit = document.querySelectorAll('.input-kredit');
+            
+            let totalDebet = 0;
+            let totalKredit = 0;
+            
+            listDebet.forEach(cell => {
+                let teks = cell.innerText.trim().replace(/[^0-9.-]+/g,"");
+                let nilai = teks === "" ? 0 : parseFloat(teks);
+                if (!isNaN(nilai)) { totalDebet += nilai; }
+            });
+            
+            listKredit.forEach(cell => {
+                let teks = cell.innerText.trim().replace(/[^0-9.-]+/g,"");
+                let nilai = teks === "" ? 0 : parseFloat(teks);
+                if (!isNaN(nilai)) { totalKredit += nilai; }
+            });
+            
+            document.getElementById('subtotal-debet').innerText = totalDebet.toLocaleString('id-ID');
+            document.getElementById('subtotal-kredit').innerText = totalKredit.toLocaleString('id-ID');
+            
+            let tarifPajakInput = document.getElementById('tarif-pajak');
+            let tarifPajak = parseFloat(tarifPajakInput.value);
+            
+            if (isNaN(tarifPajak) || tarifPajak < 0) {
+                tarifPajak = 0;
+            } else if (tarifPajak > 100) {
+                tarifPajak = 100;
+                tarifPajakInput.value = 100;
+            }
+            
+            let pajakDebet = totalDebet * (tarifPajak / 100);
+            let pajakKredit = totalKredit * (tarifPajak / 100);
+            
+            document.getElementById('pajak-debet').innerText = pajakDebet.toLocaleString('id-ID');
+            document.getElementById('pajak-kredit').innerText = pajakKredit.toLocaleString('id-ID');
+            
+            document.getElementById('total-debet').innerText = (totalDebet + pajakDebet).toLocaleString('id-ID');
+            document.getElementById('total-kredit').innerText = (totalKredit + pajakKredit).toLocaleString('id-ID');
+        }
+
+        function tambahBarisJurnal() {
+            var tbody = document.getElementById('jurnal-body');
+            var row = tbody.insertRow();
+            const currentFormattedDate = getFormattedCurrentDate();
+            row.innerHTML = `
+                <td><input type="date" class="date-input-field" value="${currentFormattedDate}"></td>
+                <td><div contenteditable="true" class="editable-cell" data-placeholder="REF-46100-NEW"></div></td>
+                <td><div contenteditable="true" class="editable-cell" data-placeholder="No. Bukti"></div></td>
+                <td>
+                    <select>
+                        <option>Kas / Bank</option>
+                        <option>Utang Pihak Ketiga</option>
+                        <option>Piutang Komisi</option>
+                        <option>Pendapatan Komisi</option>
+                        <option>Perlengkapan / Barang</option>
+                        <option>Beban Operasional</option>
+                    </select>
+                </td>
+                <td><div contenteditable="true" class="editable-cell" data-placeholder="Catatan transaksi..."></div></td>
+                <td><div contenteditable="true" class="editable-number input-debet" oninput="hitungOtomatis()"></div></td>
+                <td><div contenteditable="true" class="editable-number input-kredit" oninput="hitungOtomatis()"></div></td>
+            `;
+            hitungOtomatis();
+        }
+
+        function resetJurnal() {
+            if (confirm("Apakah Anda yakin ingin mengosongkan semua data jurnal?")) {
+                document.getElementById("jurnalForm").reset();
+                document.getElementById("judul-jurnal").value = "Jurnal Umum";
+                document.querySelectorAll('.editable-cell, .editable-number').forEach(cell => {
+                    cell.innerText = '';
+                });
+                document.getElementById('jurnal-notes').innerText = '';
+                setCurrentDateInputs();
+                hitungOtomatis();
+                generateAutoDate();
+            }
+        }
+
+        function generateAutoDate() {
+            const hariIni = new Date();
+            const daftarHari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+            const daftarBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            
+            const hari = daftarHari[hariIni.getDay()];
+            const tanggal = hariIni.getDate();
+            const bulan = daftarBulan[hariIni.getMonth()];
+            const tahun = hariIni.getFullYear();
+            
+            document.getElementById('auto-date-input').value = `Kuningan, ${hari}, ${tanggal} ${bulan} ${tahun}`;
+        }
+
+        window.onload = function() {
+            setCurrentDateInputs();
+            hitungOtomatis();
+            generateAutoDate();
+        };
+    </script>
+</body>
+</html>
